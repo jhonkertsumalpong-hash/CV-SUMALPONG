@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Unique CV Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1A0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loader-wrapper.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .chinese-loader {
+            font-size: 70px;
+            color: #FFD700;
+            animation: pulse 1.2s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.85); text-shadow: 0 0 10px #FF6600, 0 0 20px #FF4400; }
+            100% { transform: scale(1.15); text-shadow: 0 0 20px #FFD700, 0 0 40px #FF6600, 0 0 60px #FF4400; }
+        }
+
+        body {
+            background: #FFF9E8;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.12'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(180deg, #4D0000, #9B1C1C, #C92A2A);
+            padding: 40px;
+            border-radius: 28px;
+            border: 4px solid #D4AF37;
+            box-shadow: 0 0 30px #FF4400, 0 0 60px #FF6600, 0 0 90px #FF2200, inset 0 0 40px rgba(255, 100, 0, 0.3);
+            margin-bottom: 40px;
+            animation: fireGlow 2s infinite alternate;
+        }
+        @keyframes fireGlow {
+            0% { box-shadow: 0 0 30px #FF4400, 0 0 60px #FF6600, 0 0 90px #FF2200, inset 0 0 40px rgba(255, 100, 0, 0.3); }
+            100% { box-shadow: 0 0 40px #FF6600, 0 0 80px #FF8800, 0 0 120px #FF4400, inset 0 0 60px rgba(255, 150, 0, 0.4); }
+        }
+
+        .photo-frame {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 5px solid #D4AF37;
+            overflow: hidden;
+            margin: 0 auto 12px;
+            background: white;
+            box-shadow: 0 0 20px #FFD700, 0 0 40px #FF6600;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .full-name {
+            font-size: 17px;
+            color: #FFD700;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+        header h1 {
+            font-size: 42px;
+            color: #FFD700;
+            text-shadow: 0 0 10px #FFD700, 0 0 20px #FF8800, 0 0 30px #FF4400;
+            margin-bottom: 8px;
+        }
+        header p {
+            font-size: 18px;
+            color: #FFF;
+        }
+
+        .about-section {
+            background: linear-gradient(180deg, #4D0000, #9B1C1C, #C92A2A);
+            border-radius: 24px;
+            padding: 40px 32px;
+            margin: 30px 0;
+            color: #FFFFFF;
+            border: 3px solid #D4AF37;
+            box-shadow: 0 0 20px rgba(255, 68, 0, 0.3);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: #FFD700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .about-title {
+            font-size: 34px;
+            margin-bottom: 25px;
+        }
+        .gradient-text {
+            color: #FFD700;
+            text-shadow: 0 0 10px #FFD700, 0 0 20px #FF6600;
+        }
+        .about-paragraph {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #FFF8DC;
+            margin-bottom: 15px;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 30px;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid #D4AF37;
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: #FFD700;
+            transform: translateY(-2px);
+        }
+        .card-icon {
+            font-size: 22px;
+        }
+        .info-card strong {
+            display: block;
+            color: #FFD700;
+            font-size: 14px;
+        }
+        .info-card p {
+            color: #FFF8DC;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #4D0000, #9B1C1C);
+            border-left: 5px solid #D4AF37;
+            border-radius: 22px;
+            padding: 32px;
+            margin-bottom: 26px;
+            box-shadow: 0 4px 20px rgba(155, 28, 28, 0.25);
+            border: 2px solid #D4AF37;
+        }
+        .card h2 {
+            color: #FFD700;
+            margin-bottom: 16px;
+        }
+        ul {
+            list-style-position: inside;
+        }
+        li {
+            padding: 6px 0;
+            color: #FFF8DC;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .game-card {
+            background: linear-gradient(180deg, #4D0000, #9B1C1C, #C92A2A);
+            border: 3px solid #D4AF37;
+            border-radius: 22px;
+            padding: 32px;
+            margin-top: 26px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 68, 0, 0.3);
+        }
+        .game-card h2 {
+            color: #FFD700;
+        }
+        .chinese-title {
+            font-size: 32px;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        .score-board {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 20px 0;
+            font-size: 22px;
+            color: #FFF8DC;
+        }
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .game-btn {
+            padding: 15px 24px;
+            font-size: 20px;
+            border: 2px solid #D4AF37;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #9B1C1C;
+            color: #FFD700;
+            transition: 0.25s ease;
+        }
+        .game-btn:hover {
+            background: #C92A2A;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #FF6600;
+        }
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .about-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader-wrapper" id="loader">
+        <div class="chinese-loader">我的作品集</div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="photo-frame">
+                <img src="my-photo.jpg" alt="My Photo">
+            </div>
+            <div class="full-name">JHON KERT E. SUMALPONG</div>
+            <h1>MY CURRICULUM VITAE</h1>
+            <p>Front‑End Web Developer | Programmer</p>
+        </header>
+        <section class="about-section">
+            <span class="badge">✨ About Me</span>
+            <h2 class="about-title">
+                I Build Websites That<br>
+                <span class="gradient-text">Make an Impact</span>
+            </h2>
+            <p class="about-paragraph">
+                I'm a passionate <strong>Front‑End Web Developer</strong> and IT student from University of Northwestern Mindanao. I love turning creative ideas into clean, interactive, and responsive websites that people enjoy using.
+            </p>
+            <p class="about-paragraph">
+                Through my studies and hands‑on projects, I've built a solid foundation in <strong>HTML, CSS, and JavaScript</strong>. I believe in writing neat code, keeping designs user‑friendly, and always learning something new.
+            </p>
+            <p class="about-paragraph">
+                My goal is simple — to create digital experiences that are not only functional but also beautiful and accessible to everyone. I'm ready to grow, collaborate, and contribute to meaningful projects.
+            </p>
+            <div class="info-cards">
+                <div class="info-card">
+                    <span class="card-icon">🎓</span>
+                    <div><strong>Information Technology</strong><p>Student</p></div>
+                </div>
+                <div class="info-card">
+                    <span class="card-icon">&lt;/&gt;</span>
+                    <div><strong>HTML • CSS • JS</strong><p>Front‑End Dev</p></div>
+                </div>
+                <div class="info-card">
+                    <span class="card-icon">📍</span>
+                    <div><strong>Molave</strong><p>Zamboanga del Sur</p></div>
+                </div>
+                <div class="info-card">
+                    <span class="card-icon">🔥</span>
+                    <div><strong>RPS Game</strong><p>My Project</p></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h2>👤 Personal Information</h2>
+                <ul>
+                    <li>Full Name: Jhon Kert E. Sumalpong</li>
+                    <li>Age: 19</li>
+                    <li>Address: Molave Zamboanga del Sur</li>
+                    <li>Email: jhonkertesumalpong@gmail.com</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>🎓 Educational Background</h2>
+                <ul>
+                    <li>College: UNM</li>
+                    <li>Senior High School: MVTS</li>
+                    <li>Junior High School: MVTS</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💻 Technical Skills</h2>
+            <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Responsive Web Design</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>📂 Projects</h2>
+            <p style="color:#FFF8DC;"><strong>Rock Paper Scissors Game</strong> — A fully functional interactive browser game built with HTML, CSS, and JavaScript.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="chinese-title">石 剪 布</div>
+            <h2>Rock Paper Scissors Game</h2>
+            <div class="score-board">
+                <div>Player: <span id="playerScore">0</span></div>
+                <div>Computer: <span id="computerScore">0</span></div>
+            </div>
+            <div class="choices">
+                <button class="game-btn" onclick="playGame('rock')">✊ Rock</button>
+                <button class="game-btn" onclick="playGame('paper')">✋ Paper</button>
+                <button class="game-btn" onclick="playGame('scissors')">✌ Scissors</button>
+            </div>
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function(){
+            setTimeout(function(){
+                document.getElementById('loader').classList.add('fade-out');
+            }, 2500);
+        });
+        let playerScore = 0;
+        let computerScore = 0;
+        const resultDisplay = document.getElementById('result');
+        const playerScoreDisplay = document.getElementById('playerScore');
+        const computerScoreDisplay = document.getElementById('computerScore');
+        const options = ['rock', 'paper', 'scissors'];
+
+        function playGame(playerChoice) {
+            const computerChoice = options[Math.floor(Math.random() * 3)];
+            let outcome = "";
+            if(playerChoice === computerChoice) {
+                outcome = "🤝 It's a Draw!";
+            } else if(
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                outcome = "🎉 You Win!";
+                playerScore++;
+            } else {
+                outcome = "💻 Computer Wins!";
+                computerScore++;
+            }
+            resultDisplay.textContent = `You chose ${playerChoice} | Computer chose ${computerChoice}. ${outcome}`;
+            playerScoreDisplay.textContent = playerScore;
+            computerScoreDisplay.textContent = computerScore;
+        }
+    </script>
+</body>
+</html>
